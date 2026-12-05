@@ -1,0 +1,26 @@
+
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: lab-taint
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: lab-taint
+  template:
+    metadata:
+      labels:
+        app: lab-taint
+    spec:
+      tolerations:
+      - key: "gpu"
+        operator: "Equal"
+        value: "true"
+        effect: "NoSchedule"
+
+      containers:
+      - name: nginx
+        image: nginx
+        ports:
+        - containerPort: 80
